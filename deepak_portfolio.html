@@ -1,0 +1,1190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Deepak SVG — Enterprise Automation Architect</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=IBM+Plex+Mono:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #111318;
+    --surface2: #181c24;
+    --border: rgba(255,255,255,0.07);
+    --accent: #00e5ff;
+    --accent2: #7b61ff;
+    --accent3: #00ffa3;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --heading: #ffffff;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 15px;
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem 4rem;
+    background: rgba(10,12,16,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 1.1rem;
+    color: var(--heading);
+    letter-spacing: -0.02em;
+  }
+
+  .nav-logo span { color: var(--accent); }
+
+  .nav-links {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  .nav-links a {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--accent); }
+
+  /* ─── HERO ─── */
+  #hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 10rem 4rem 6rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-grid-bg {
+    position: absolute;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .hero-glow {
+    position: absolute;
+    width: 700px; height: 700px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(0,229,255,0.07) 0%, transparent 70%);
+    top: -200px; right: -200px;
+    pointer-events: none;
+  }
+
+  .hero-glow2 {
+    position: absolute;
+    width: 500px; height: 500px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(123,97,255,0.07) 0%, transparent 70%);
+    bottom: -100px; left: 5%;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    position: relative;
+    max-width: 900px;
+  }
+
+  .hero-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.2s;
+  }
+
+  .hero-tag::before {
+    content: '';
+    display: inline-block;
+    width: 28px; height: 1px;
+    background: var(--accent);
+  }
+
+  .hero-name {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(3rem, 7vw, 6rem);
+    font-weight: 800;
+    line-height: 1.0;
+    letter-spacing: -0.04em;
+    color: var(--heading);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.35s;
+  }
+
+  .hero-name .accent { color: var(--accent); }
+
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 2rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.5s;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--text);
+    max-width: 620px;
+    opacity: 0.85;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.65s;
+  }
+
+  .hero-stats {
+    display: flex;
+    gap: 3rem;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.8s;
+  }
+
+  .stat-block { }
+
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.4rem;
+    font-weight: 800;
+    color: var(--accent);
+    line-height: 1;
+  }
+
+  .stat-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin-top: 0.3rem;
+  }
+
+  .hero-ctas {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.6s ease forwards 0.95s;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--accent);
+    color: #000;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.85rem 1.8rem;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 32px rgba(0,229,255,0.3);
+  }
+
+  .btn-outline {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: transparent;
+    color: var(--text);
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.78rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    padding: 0.85rem 1.8rem;
+    border: 1px solid var(--border);
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, color 0.2s;
+  }
+
+  .btn-outline:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  /* ─── SECTION BASE ─── */
+  section {
+    padding: 7rem 4rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--accent);
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::before {
+    content: '';
+    display: inline-block;
+    width: 20px; height: 1px;
+    background: var(--accent);
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+    font-weight: 800;
+    color: var(--heading);
+    letter-spacing: -0.03em;
+    margin-bottom: 1rem;
+    line-height: 1.1;
+  }
+
+  .section-divider {
+    width: 100%;
+    height: 1px;
+    background: var(--border);
+    margin: 0 4rem;
+    max-width: calc(1200px - 0rem);
+  }
+
+  /* ─── ABOUT ─── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 5rem;
+    align-items: start;
+    margin-top: 3rem;
+  }
+
+  .about-text p {
+    color: var(--text);
+    font-size: 0.98rem;
+    margin-bottom: 1.25rem;
+    opacity: 0.88;
+  }
+
+  .about-text strong { color: var(--accent); font-weight: 500; }
+
+  .about-sidebar { }
+
+  .sidebar-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+  }
+
+  .sidebar-card-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.75rem;
+  }
+
+  .cert-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .cert-list li {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--text);
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+
+  .cert-list li::before {
+    content: '▸';
+    color: var(--accent3);
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+
+  .industry-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .pill {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.3rem 0.75rem;
+    border: 1px solid var(--border);
+    color: var(--muted);
+  }
+
+  /* ─── SKILLS ─── */
+  #skills { padding-top: 0; }
+
+  .skills-intro {
+    margin-top: 1rem;
+    margin-bottom: 3.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 560px;
+  }
+
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .skill-card {
+    background: var(--surface);
+    padding: 1.75rem;
+    transition: background 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .skill-card::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 3px; height: 0;
+    background: var(--accent);
+    transition: height 0.3s ease;
+  }
+
+  .skill-card:hover { background: var(--surface2); }
+  .skill-card:hover::after { height: 100%; }
+
+  .skill-card-icon {
+    font-size: 1.4rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .skill-card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.01em;
+  }
+
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+
+  .skill-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.04);
+    border: 1px solid var(--border);
+    padding: 0.2rem 0.55rem;
+    letter-spacing: 0.04em;
+  }
+
+  .skill-tag.hot {
+    color: var(--accent);
+    border-color: rgba(0,229,255,0.2);
+    background: rgba(0,229,255,0.05);
+  }
+
+  /* ─── CASE STUDIES ─── */
+  .cases-intro {
+    margin-top: 1rem;
+    margin-bottom: 3.5rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+    max-width: 560px;
+  }
+
+  .case-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    background: var(--border);
+    border: 1px solid var(--border);
+  }
+
+  .case-item {
+    background: var(--surface);
+    padding: 2.5rem;
+    display: grid;
+    grid-template-columns: 80px 1fr auto;
+    gap: 2rem;
+    align-items: start;
+    transition: background 0.2s;
+    cursor: default;
+  }
+
+  .case-item:hover { background: var(--surface2); }
+
+  .case-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--border);
+    line-height: 1;
+    user-select: none;
+  }
+
+  .case-body { }
+
+  .case-client {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.68rem;
+    color: var(--accent2);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    margin-bottom: 0.5rem;
+  }
+
+  .case-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: var(--heading);
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.02em;
+  }
+
+  .case-desc {
+    font-size: 0.9rem;
+    color: var(--text);
+    opacity: 0.8;
+    margin-bottom: 1.2rem;
+    max-width: 560px;
+  }
+
+  .case-outcomes {
+    display: flex;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .outcome {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .outcome-val {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: var(--accent3);
+  }
+
+  .outcome-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  .case-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-width: 140px;
+  }
+
+  .stack-tag {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.62rem;
+    color: var(--muted);
+    background: rgba(255,255,255,0.03);
+    border: 1px solid var(--border);
+    padding: 0.25rem 0.6rem;
+    text-align: center;
+    letter-spacing: 0.06em;
+  }
+
+  /* ─── CONTACT ─── */
+  #contact {
+    padding-bottom: 10rem;
+  }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    margin-top: 3rem;
+    align-items: start;
+  }
+
+  .contact-left { }
+
+  .contact-tagline {
+    font-size: 1rem;
+    color: var(--text);
+    opacity: 0.85;
+    margin-bottom: 2.5rem;
+    max-width: 400px;
+  }
+
+  .contact-item {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-icon {
+    width: 36px; height: 36px;
+    border: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.9rem;
+    flex-shrink: 0;
+    color: var(--accent);
+  }
+
+  .contact-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+  }
+
+  .contact-value {
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .contact-value a {
+    color: var(--text);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .contact-value a:hover { color: var(--accent); }
+
+  .contact-right {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 2.5rem;
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+  }
+
+  .form-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.65rem;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  .form-input, .form-textarea {
+    width: 100%;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 0.9rem;
+    padding: 0.85rem 1rem;
+    outline: none;
+    transition: border-color 0.2s;
+    resize: none;
+  }
+
+  .form-input:focus, .form-textarea:focus {
+    border-color: var(--accent);
+  }
+
+  .form-textarea { min-height: 120px; }
+
+  /* ─── FOOTER ─── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 2rem 4rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .footer-left {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  .footer-right {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.7rem;
+    color: var(--muted);
+  }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ─── SCROLLBAR ─── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { display: none; }
+    #hero, section { padding-left: 1.5rem; padding-right: 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2rem; }
+    .case-item { grid-template-columns: 1fr; }
+    .case-num { display: none; }
+    .case-stack { flex-direction: row; flex-wrap: wrap; }
+    footer { flex-direction: column; gap: 0.5rem; padding: 1.5rem; }
+    .hero-stats { gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">DEEPAK<span>.</span>SVG</div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#cases">Case Studies</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div id="hero" style="max-width:100%; margin:0;">
+  <div class="hero-grid-bg"></div>
+  <div class="hero-glow"></div>
+  <div class="hero-glow2"></div>
+  <div class="hero-content" style="padding-left: max(4rem, 4vw);">
+    <div class="hero-tag">Available for Senior Architect & Leadership Roles</div>
+    <h1 class="hero-name">Deepak<br><span class="accent">SVG</span></h1>
+    <div class="hero-title">Enterprise Automation Architect · GenAI & Agentic AI</div>
+    <p class="hero-desc">
+      15+ years architecting intelligent automation platforms across healthcare, banking, telecom & enterprise operations. I bridge classical RPA with LLM-native, agentic AI systems at scale.
+    </p>
+    <div class="hero-stats">
+      <div class="stat-block">
+        <div class="stat-num">15+</div>
+        <div class="stat-label">Years IT Experience</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Production Bots Deployed</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">6+</div>
+        <div class="stat-label">Enterprise Clients</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-num">7</div>
+        <div class="stat-label">Certs Held</div>
+      </div>
+    </div>
+    <div class="hero-ctas">
+      <a href="#cases" class="btn-primary">View Case Studies ↓</a>
+      <a href="#contact" class="btn-outline">Get In Touch →</a>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div style="max-width:1200px; margin:0 auto; padding:0 4rem;">
+  <div style="width:100%;height:1px;background:var(--border);"></div>
+</div>
+
+<section id="about">
+  <div class="section-label reveal">About</div>
+  <h2 class="section-title reveal">Automation Meets Intelligence</h2>
+
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <p>
+        I'm a <strong>Senior Architect and Program Lead</strong> currently at Deloitte (client: CWS/CMS), designing enterprise intelligent automation platforms that merge orchestration, AI decision layers, and document intelligence into production-grade systems.
+      </p>
+      <p>
+        My core expertise sits at the intersection of <strong>UiPath orchestration</strong>, <strong>LLM/RAG-based reasoning</strong>, and <strong>cloud-native integration</strong> — designing systems that are as resilient in regulated healthcare environments as they are in high-volume financial operations.
+      </p>
+      <p>
+        I've led automation CoEs, defined RBAC and governance models, executed Azure PaaS → UiPath Cloud SaaS migrations, and built agentic AI proof-of-concepts using <strong>LangChain, LangGraph, and OpenAI</strong> integrated with enterprise data layers.
+      </p>
+      <p>
+        Prior experience spans <strong>Persistent Systems, Capgemini, TCS, and ValueLabs</strong> across clients like Intuit, Comcast, Siemens, and Bank of Dubai. My long-term trajectory is Director of Intelligent Automation or Enterprise AI Solutions Architect.
+      </p>
+    </div>
+
+    <div class="about-sidebar">
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-label">Certifications</div>
+        <ul class="cert-list">
+          <li>PMP® — Project Management Professional</li>
+          <li>UiPath Certified Advanced RPA Developer (UiARD)</li>
+          <li>Professional Scrum Master II (PSM II)</li>
+          <li>Azure Fundamentals (AZ-900)</li>
+          <li>GitHub Copilot — AI Pair Programmer</li>
+          <li>Generative AI Overview for Project Managers</li>
+        </ul>
+      </div>
+
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-label">Industry Domains</div>
+        <div class="industry-pills">
+          <span class="pill">Healthcare</span>
+          <span class="pill">Banking</span>
+          <span class="pill">Telecom</span>
+          <span class="pill">Finance</span>
+          <span class="pill">Supply Chain</span>
+          <span class="pill">Government</span>
+          <span class="pill">Media</span>
+          <span class="pill">ERP / SAP</span>
+        </div>
+      </div>
+
+      <div class="sidebar-card reveal">
+        <div class="sidebar-card-label">Education</div>
+        <ul class="cert-list">
+          <li>MBA — HR Management, Sri Venkateswara University</li>
+          <li>B.Tech (EEE) — JNTU Hyderabad</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<div style="max-width:1200px; margin:0 auto; padding:0 4rem;">
+  <div style="width:100%;height:1px;background:var(--border);"></div>
+</div>
+
+<section id="skills">
+  <div class="section-label reveal">Technical Capabilities</div>
+  <h2 class="section-title reveal">Skills Grid</h2>
+  <p class="skills-intro reveal">Spanning automation platforms, AI/ML stacks, cloud infrastructure, and enterprise governance frameworks.</p>
+
+  <div class="skills-grid reveal">
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🤖</div>
+      <div class="skill-card-title">RPA Platforms</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">UiPath</span>
+        <span class="skill-tag hot">REFramework</span>
+        <span class="skill-tag">Power Automate</span>
+        <span class="skill-tag">Dispatcher-Performer</span>
+        <span class="skill-tag">Queue Management</span>
+        <span class="skill-tag">Orchestrator</span>
+        <span class="skill-tag">AI Center</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🧠</div>
+      <div class="skill-card-title">Agentic AI & LLM</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">LangChain</span>
+        <span class="skill-tag hot">LangGraph</span>
+        <span class="skill-tag hot">RAG Pipelines</span>
+        <span class="skill-tag">OpenAI</span>
+        <span class="skill-tag">Vector DBs</span>
+        <span class="skill-tag">Vertex AI</span>
+        <span class="skill-tag">Prompt Engineering</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">📄</div>
+      <div class="skill-card-title">Document Intelligence</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">UiPath Doc Understanding</span>
+        <span class="skill-tag">Google DocAI</span>
+        <span class="skill-tag">OCR</span>
+        <span class="skill-tag">LLM Extraction</span>
+        <span class="skill-tag">Invoice Processing</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">☁️</div>
+      <div class="skill-card-title">Cloud & DevOps</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">Azure PaaS/SaaS</span>
+        <span class="skill-tag">GCP</span>
+        <span class="skill-tag">Azure DevOps</span>
+        <span class="skill-tag">Jenkins</span>
+        <span class="skill-tag">CI/CD for RPA</span>
+        <span class="skill-tag">Key Vault</span>
+        <span class="skill-tag">Docker</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🔗</div>
+      <div class="skill-card-title">Enterprise Integration</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">REST APIs</span>
+        <span class="skill-tag hot">MuleSoft</span>
+        <span class="skill-tag">Salesforce</span>
+        <span class="skill-tag">SAP S/4HANA</span>
+        <span class="skill-tag">ServiceNow</span>
+        <span class="skill-tag">Oracle NetSuite</span>
+        <span class="skill-tag">QuickBooks</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🐍</div>
+      <div class="skill-card-title">Data & Programming</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">Python</span>
+        <span class="skill-tag">Pandas</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">Databricks</span>
+        <span class="skill-tag">ARIMA</span>
+        <span class="skill-tag">PCA / t-SNE</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🏛️</div>
+      <div class="skill-card-title">Governance & Security</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">RBAC</span>
+        <span class="skill-tag">HIPAA</span>
+        <span class="skill-tag">SOX / SOC</span>
+        <span class="skill-tag">Multi-tenant Orchestrator</span>
+        <span class="skill-tag">License Governance</span>
+        <span class="skill-tag">HL7</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">📐</div>
+      <div class="skill-card-title">Architecture Artifacts</div>
+      <div class="skill-tags">
+        <span class="skill-tag">SDD / PDD / BRD</span>
+        <span class="skill-tag">SIPOC</span>
+        <span class="skill-tag">AS-IS / TO-BE</span>
+        <span class="skill-tag">RTM</span>
+        <span class="skill-tag">CoE Frameworks</span>
+      </div>
+    </div>
+
+    <div class="skill-card">
+      <div class="skill-card-icon">🎯</div>
+      <div class="skill-card-title">Leadership & Delivery</div>
+      <div class="skill-tags">
+        <span class="skill-tag hot">PMP®</span>
+        <span class="skill-tag hot">PSM II</span>
+        <span class="skill-tag">Agile / Scrum</span>
+        <span class="skill-tag">CoE Leadership</span>
+        <span class="skill-tag">Stakeholder Management</span>
+        <span class="skill-tag">Cross-functional Teams</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CASE STUDIES -->
+<div style="max-width:1200px; margin:0 auto; padding:0 4rem;">
+  <div style="width:100%;height:1px;background:var(--border);"></div>
+</div>
+
+<section id="cases">
+  <div class="section-label reveal">Selected Work</div>
+  <h2 class="section-title reveal">Case Studies</h2>
+  <p class="cases-intro reveal">Enterprise programs across healthcare, financial services, telecom, and ERP transformation.</p>
+
+  <div class="case-list">
+
+    <div class="case-item reveal">
+      <div class="case-num">01</div>
+      <div class="case-body">
+        <div class="case-client">Deloitte → CWS / CMS · 2025–Present</div>
+        <div class="case-title">AI Document Processing Pipeline & RAG Knowledge Assistant</div>
+        <p class="case-desc">
+          Architected an end-to-end AI document processing pipeline integrating OCR, LLM-based data extraction, and UiPath workflows for enterprise invoice validation. Simultaneously designed a Knowledge Intelligence Assistant using RAG architecture, enabling enterprise users to query internal process documentation via vector search and LLM reasoning.
+        </p>
+        <div class="case-outcomes">
+          <div class="outcome"><span class="outcome-val">AI+RPA</span><span class="outcome-label">Hybrid Architecture</span></div>
+          <div class="outcome"><span class="outcome-val">RAG</span><span class="outcome-label">Knowledge Search</span></div>
+          <div class="outcome"><span class="outcome-val">HIPAA</span><span class="outcome-label">Compliant Design</span></div>
+        </div>
+      </div>
+      <div class="case-stack">
+        <span class="stack-tag">UiPath</span>
+        <span class="stack-tag">LLM / OCR</span>
+        <span class="stack-tag">MuleSoft</span>
+        <span class="stack-tag">Vector Search</span>
+        <span class="stack-tag">RBAC Governance</span>
+      </div>
+    </div>
+
+    <div class="case-item reveal">
+      <div class="case-num">02</div>
+      <div class="case-body">
+        <div class="case-client">Persistent Systems → Intuit · 2022–2024</div>
+        <div class="case-title">Enterprise UiPath Platform Architecture — Tenant Strategy & License Governance</div>
+        <p class="case-desc">
+          Designed the full enterprise UiPath automation platform including multi-tenant strategy, runtime allocation, and license governance for a large-scale financial operations program. Built integration solutions combining UiPath, Power Automate, SharePoint, Outlook, and enterprise APIs to enable cross-platform automation.
+        </p>
+        <div class="case-outcomes">
+          <div class="outcome"><span class="outcome-val">Multi-tenant</span><span class="outcome-label">Orchestrator Design</span></div>
+          <div class="outcome"><span class="outcome-val">AI PoCs</span><span class="outcome-label">Delivered with ML Models</span></div>
+        </div>
+      </div>
+      <div class="case-stack">
+        <span class="stack-tag">UiPath Cloud</span>
+        <span class="stack-tag">Power Automate</span>
+        <span class="stack-tag">Azure DevOps</span>
+        <span class="stack-tag">AI Center</span>
+        <span class="stack-tag">SharePoint APIs</span>
+      </div>
+    </div>
+
+    <div class="case-item reveal">
+      <div class="case-num">03</div>
+      <div class="case-body">
+        <div class="case-client">Capgemini → Siemens · 2022</div>
+        <div class="case-title">Cloud Migration — Azure-Hosted Automation to Enterprise Cloud</div>
+        <p class="case-desc">
+          Executed a cloud migration of automation infrastructure with zero service disruption, transitioning workloads from Azure PaaS-hosted environments to enterprise cloud platforms. Implemented advanced automation capabilities including Document Understanding, Communication Mining, and AI-driven workflow intelligence within an accelerated timeline.
+        </p>
+        <div class="case-outcomes">
+          <div class="outcome"><span class="outcome-val">0</span><span class="outcome-label">Service Disruptions</span></div>
+          <div class="outcome"><span class="outcome-val">Accelerated</span><span class="outcome-label">Timeline Delivery</span></div>
+        </div>
+      </div>
+      <div class="case-stack">
+        <span class="stack-tag">Azure PaaS</span>
+        <span class="stack-tag">Doc Understanding</span>
+        <span class="stack-tag">Comm. Mining</span>
+        <span class="stack-tag">Exception Mgmt</span>
+      </div>
+    </div>
+
+    <div class="case-item reveal">
+      <div class="case-num">04</div>
+      <div class="case-body">
+        <div class="case-client">TCS → Bank of Dubai · 2019–2020</div>
+        <div class="case-title">100+ Production Bot Architecture — Three Government Banks</div>
+        <p class="case-desc">
+          Architected automation platforms for three different government banking entities, managing 100+ production bots in Orchestrator. Designed queue-based REFramework patterns ensuring scalability, real-time monitoring, and operational stability across banking compliance environments.
+        </p>
+        <div class="case-outcomes">
+          <div class="outcome"><span class="outcome-val">100+</span><span class="outcome-label">Production Bots</span></div>
+          <div class="outcome"><span class="outcome-val">3</span><span class="outcome-label">Gov Banks</span></div>
+          <div class="outcome"><span class="outcome-val">REFramework</span><span class="outcome-label">Queue Architecture</span></div>
+        </div>
+      </div>
+      <div class="case-stack">
+        <span class="stack-tag">UiPath Orchestrator</span>
+        <span class="stack-tag">REFramework</span>
+        <span class="stack-tag">Queue Management</span>
+        <span class="stack-tag">Banking Compliance</span>
+      </div>
+    </div>
+
+    <div class="case-item reveal">
+      <div class="case-num">05</div>
+      <div class="case-body">
+        <div class="case-client">TCS → Telkomsel · 2020</div>
+        <div class="case-title">UiPath CoE Governance Framework & Telecom Automation</div>
+        <p class="case-desc">
+          Led full UiPath implementation lifecycle for Indonesia's largest telco — governance frameworks, automation infrastructure setup, and enterprise bot lifecycle management. Designed automation solutions integrating databases, enterprise applications, and workflow orchestration using SQL and enterprise APIs. Delivered within compressed timeline earning client appreciation and extending business engagement.
+        </p>
+        <div class="case-outcomes">
+          <div class="outcome"><span class="outcome-val">CoE</span><span class="outcome-label">Built from Scratch</span></div>
+          <div class="outcome"><span class="outcome-val">Agile</span><span class="outcome-label">Delivery Model</span></div>
+        </div>
+      </div>
+      <div class="case-stack">
+        <span class="stack-tag">UiPath</span>
+        <span class="stack-tag">SQL</span>
+        <span class="stack-tag">Governance Framework</span>
+        <span class="stack-tag">Enterprise APIs</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT -->
+<div style="max-width:1200px; margin:0 auto; padding:0 4rem;">
+  <div style="width:100%;height:1px;background:var(--border);"></div>
+</div>
+
+<section id="contact">
+  <div class="section-label reveal">Let's Connect</div>
+  <h2 class="section-title reveal">Contact</h2>
+
+  <div class="contact-grid">
+    <div class="contact-left reveal">
+      <p class="contact-tagline">
+        Open to senior architect, hyperautomation, and AI/GenAI leadership roles. Also available for consulting on automation strategy and AI integration programs.
+      </p>
+
+      <div class="contact-item">
+        <div class="contact-icon">✉</div>
+        <div>
+          <div class="contact-label">Email</div>
+          <div class="contact-value"><a href="mailto:gnansidda@gmail.com">gnansidda@gmail.com</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">in</div>
+        <div>
+          <div class="contact-label">LinkedIn</div>
+          <div class="contact-value"><a href="https://www.linkedin.com/in/venkatagnana-deepak-siddabathulab4a549143" target="_blank">linkedin.com/in/deepak-svg</a></div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <div class="contact-label">Location</div>
+          <div class="contact-value">Austin, Texas — Open to Remote & Hybrid</div>
+        </div>
+      </div>
+
+      <div class="contact-item">
+        <div class="contact-icon">💼</div>
+        <div>
+          <div class="contact-label">Target Rate</div>
+          <div class="contact-value">$85–90/hr · Architect-level roles</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-right reveal">
+      <div class="form-group">
+        <label class="form-label">Your Name</label>
+        <input class="form-input" type="text" placeholder="Jane Smith" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Your Email</label>
+        <input class="form-input" type="email" placeholder="jane@company.com" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Subject</label>
+        <input class="form-input" type="text" placeholder="Architect role / consulting inquiry" />
+      </div>
+      <div class="form-group">
+        <label class="form-label">Message</label>
+        <textarea class="form-textarea" placeholder="Tell me about the opportunity or project..."></textarea>
+      </div>
+      <button class="btn-primary" style="width:100%; justify-content:center;" onclick="alert('Form submitted! Deepak will be in touch shortly.')">
+        Send Message →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">© 2025 Venkata Gnana Deepak Siddabathula · Austin, TX</div>
+  <div class="footer-right">Enterprise Automation Architect · GenAI · Agentic AI</div>
+</footer>
+
+<script>
+  // Scroll reveal
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Stagger children in skills grid
+  document.querySelectorAll('.skill-card').forEach((card, i) => {
+    card.style.transitionDelay = `${i * 0.05}s`;
+  });
+</script>
+
+</body>
+</html>
